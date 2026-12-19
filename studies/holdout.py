@@ -5,9 +5,11 @@ import json
 import re
 import sys
 from pathlib import Path
-from .dss import DSS, challenge
+
 from gridmargin import capacity
 from gridmargin.check import read
+
+from .dss import DSS, challenge
 
 SOURCES = {
     "ieee": (
@@ -76,13 +78,13 @@ def native(dss, src, load):
                 peak, max(dss.vector("CktElement_Get_CurrentsMagAng")[::2]) / amp
             )
         active = d.Lines_Get_Next()
-    return dict(
-        load=load,
-        nodes=d.Circuit_Get_NumNodes(),
-        min_pu=min(volts),
-        max_pu=max(volts),
-        peak_line_ratio=peak,
-    )
+    return {
+        "load": load,
+        "nodes": d.Circuit_Get_NumNodes(),
+        "min_pu": min(volts),
+        "max_pu": max(volts),
+        "peak_line_ratio": peak,
+    }
 
 
 def span(dss, name):
@@ -120,16 +122,19 @@ def main(folder):
         src = snapshot(folder, name)
         native_results = [native(dss, src, k) for k in (1, 1.2)]
         m = span(dss, name)
-        results[name] = dict(
-            digests=hashes, native=native_results, span=m["lines"], challenges=[]
-        )
+        results[name] = {
+            "digests": hashes,
+            "native": native_results,
+            "span": m["lines"],
+            "challenges": [],
+        }
         for mode in ("independent", "coordinated"):
             for method in ("nonlinear", "convex"):
                 try:
                     proof = capacity(m, 120, mode, method)
                     result = challenge(dss, m, proof)
                 except ValueError as exc:
-                    result = dict(failure=str(exc), mode=mode)
+                    result = {"failure": str(exc), "mode": mode}
                 results[name]["challenges"].append(dict(method=method, **result))
     print(json.dumps(results, indent=2))
 

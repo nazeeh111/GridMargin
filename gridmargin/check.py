@@ -3,8 +3,8 @@
 import json
 import sys
 from fractions import Fraction
-from math import isqrt
 from itertools import product
+from math import isqrt
 
 SOURCE = [[1000000, 0], [-500000, -866025], [-500000, 866025]]  # mV
 BILLION = 10**9
@@ -256,7 +256,14 @@ def main():
         m, p = map(read, sys.argv[1:])
         verify(m, p)
         print("VERIFIED", p["mode"], p["kw"], "kW scale", m["epoch"])
-    except Exception as exc:
+    except (
+        OSError,
+        ValueError,
+        TypeError,
+        LookupError,
+        ArithmeticError,
+        RecursionError,
+    ) as exc:
         sys.exit(f"REJECTED: {exc}")
 
 

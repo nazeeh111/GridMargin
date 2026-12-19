@@ -2,6 +2,7 @@
 
 import json
 from copy import deepcopy
+
 from gridmargin import certify, verify
 from gridmargin.check import read, require
 
@@ -16,8 +17,8 @@ def violation(m):
         watts, rem = divmod(42 * d["profile"][0] * fifths, 5)
         require(rem == 0, "noninteger example")
         step[d["at"]][0] += watts
-    case["states"] = {"joint": dict(base=[step], participation=[1000])}
-    case["devices"] = [dict(at=0, kind="flex", kva=1, profile=[0])]
+    case["states"] = {"joint": {"base": [step], "participation": [1000]}}
+    case["devices"] = [{"at": 0, "kind": "flex", "kva": 1, "profile": [0]}]
     case.update(min_mv=900000, max_mv=1100000, error_va=0, epoch="relaxed")
     for line in case["lines"]:
         line.update(tolerance=0, amps=[200] * 3)
@@ -35,12 +36,12 @@ def violation(m):
     require(
         m["min_mv"] >= 900000 and z * total < 1000 * 900**2, "uniqueness unresolved"
     )
-    return dict(
-        upper_mv=b[3][1],
-        slope_numerator=z * total,
-        slope_denominator=1000 * 900**2,
-        proof=proof,
-    )
+    return {
+        "upper_mv": b[3][1],
+        "slope_numerator": z * total,
+        "slope_denominator": 1000 * 900**2,
+        "proof": proof,
+    }
 
 
 if __name__ == "__main__":

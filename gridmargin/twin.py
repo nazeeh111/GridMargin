@@ -2,8 +2,9 @@
 
 import json
 from pathlib import Path
-from .scenarios import compare, upgrade
+
 from .engine import certify
+from .scenarios import compare, upgrade
 
 
 def render(m, upper=120):

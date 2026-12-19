@@ -59,3 +59,7 @@ assert release(new, renewed, fresh=True)["kw"] == 28
 Treat snapshots as immutable. The caller supplies telemetry freshness and an authoritative current model. Missing freshness, stale revisions or invalid evidence withhold the entire claim. Even base operation needs its own evidence. A monotonic `deadline` on `certify` raises `TimeoutError` on expiry. Discard partial or failed output and recheck the current snapshot before using any result.
 
 Read the [model contract and study protocol](METHODS.md), inspect the [native models](native/README.md) or see the [timing trace](results/bench.json). Contributions should include a minimal model, expected checker result and regression test. Please keep private feeder files and credentials out of issues and patches. [MIT license](LICENSE).
+
+## Paper and evidence
+
+Read [Verifiable operating regions for unbalanced radial feeders under partial observation](paper/operating-regions.pdf) or build the [self-contained LaTeX](paper/main.tex) with two passes of `pdflatex main.tex` inside `paper/`. The [external snapshots and span experiments](results/holdouts.json) distinguish the original IEEE and SMART-DS circuits from the adapted models. Only the adapted models received region certificates. The [mixed perturbations](results/mixed.json) supplement the corner challenges.

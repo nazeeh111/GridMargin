@@ -35,3 +35,13 @@ The first two commands require only Python. The DSS study regenerates the synthe
 The span tests transplant two consecutive three-phase impedance matrices from each external feeder into Harbor, rounded to milliohms. They preserve Harbor loads, slack, ratings and portfolio. Only those adapted two-line models get certificates. The native feeder populations, laterals, controls and transformer dynamics are outside them. There was no blinded evaluation or field validation.
 
 Each main DSS challenge tests all command corners at both endpoints of u and both common impedance extremes, per state and period, at zero additive error. Mixed trials use symmetric alternating entry perturbations, 15 VA disk-boundary errors in different directions and additional fractional commands. DSS symmetric line matrices cannot test arbitrary asymmetric perturbations. These tests seek counterexamples and never establish a continuous guarantee.
+
+## Independent review and limitations
+
+Two fresh-context AI reviewers examined separate pinned mathematical and engineering packets. This is bounded internal review. Human peer review and utility approval remain outstanding.
+
+The mathematical review checked the contraction, units, command endpoints, mode separation and rejection of malformed and stale evidence. A two-root scalar example illustrated why uniqueness is local. The engineering review reproduced the example and identified four experiment gaps. We added the mixed perturbations, full replay with fallback and a 100 W change, upstream digest checks, and an injected total-failure regression. The native runs used the DSS-Extensions port, separate from the Python solver. The official Windows engine was not run.
+
+In 15 paired trials at 24 kW, a 1,400 W scan change gave selective versus cold median CPU times of 2.53 versus 3.05 ms and wall times of 3.68 versus 4.43 ms. Selective won 10 of 15 wall comparisons. At 100 W, basic replay had the lowest median CPU time. Both full and selective updates reconstructed all cells after a rewire in these runs. Host scheduling was noisy. These observations cannot support a hard latency promise or general speedup.
+
+The generated twin embeds the snapshot. Treat its HTML as sensitive if the input is sensitive. Browser rendering was unverified on the development host. The numerical routine and eight exported example proofs were tested separately. See the [article](paper/operating-regions.pdf) for the exact bounds and economic scenario.

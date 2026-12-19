@@ -2,9 +2,10 @@ import argparse
 import json
 import sys
 from pathlib import Path
+
 from .check import read, verify
 from .engine import capacity, certify
-from .scenarios import joint, compare
+from .scenarios import compare, joint
 
 
 def main():
@@ -37,7 +38,11 @@ def main():
             result = list(compare(m, k))
         elif a.action == "verify":
             proof = read(a.proof)
-            result = dict(bounds=verify(m, proof), kw=proof["kw"], mode=proof["mode"])
+            result = {
+                "bounds": verify(m, proof),
+                "kw": proof["kw"],
+                "mode": proof["mode"],
+            }
         elif a.action == "certify":
             if a.kw is None:
                 p.error("supply --kw")
@@ -65,7 +70,14 @@ def main():
             Path(a.output).write_text(s, encoding="utf8")
         else:
             print(s)
-    except Exception as exc:
+    except (
+        OSError,
+        ValueError,
+        TypeError,
+        LookupError,
+        ArithmeticError,
+        RecursionError,
+    ) as exc:
         sys.exit(f"WITHHOLD: {exc}")
 
 

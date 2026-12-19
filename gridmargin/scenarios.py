@@ -1,5 +1,6 @@
 from copy import deepcopy
-from .engine import point, capacity, certify
+
+from .engine import capacity, certify, point
 
 
 def solo(m, i):
@@ -26,12 +27,12 @@ def joint(m):
                 **point(one, "cloud", 0, 42, "independent", [choices[i]]),
             )
         )
-    return dict(
-        scale_kw=42,
-        commands=choices,
-        alone=alone,
-        joint=point(m, "cloud", 0, 42, "independent", choices),
-    )
+    return {
+        "scale_kw": 42,
+        "commands": choices,
+        "alone": alone,
+        "joint": point(m, "cloud", 0, 42, "independent", choices),
+    }
 
 
 def upgrade(m, option):
@@ -60,4 +61,9 @@ def compare(m, upper=120):
                 reason = "search ceiling"
             except ValueError as e:
                 reason = str(e)
-            yield dict(option=option, mode=mode, kw=proof["kw"], next_rejection=reason)
+            yield {
+                "option": option,
+                "mode": mode,
+                "kw": proof["kw"],
+                "next_rejection": reason,
+            }

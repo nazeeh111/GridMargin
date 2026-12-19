@@ -2,6 +2,7 @@
 
 from copy import deepcopy
 from time import monotonic
+
 from . import check
 
 
@@ -70,12 +71,12 @@ def point(m, label, t, k, mode, x, u=0, z=0):
         line["z_mohm"] = [[[r * g, h * g] for r, h in row] for row in line["z_mohm"]]
     v, _, i = solve(local, injections(m, label, t, k, mode, x, u))
     limits = [a for line in m["lines"] for a in line["amps"]]
-    return dict(
-        volts=list(map(abs, v)),
-        amps=list(map(abs, i)),
-        network_ok=all(m["min_mv"] <= abs(a) * 1000 <= m["max_mv"] for a in v)
+    return {
+        "volts": list(map(abs, v)),
+        "amps": list(map(abs, i)),
+        "network_ok": all(m["min_mv"] <= abs(a) * 1000 <= m["max_mv"] for a in v)
         and all(abs(a) <= b for a, b in zip(i, limits)),
-    )
+    }
 
 
 def witness(m, label, t, k, mode, method, start=None):
@@ -174,9 +175,12 @@ def certify(
     if strategy == "basic" and prior:
         # Reuse numerical witnesses only after complete replay against the new snapshot.
         try:
-            candidate = dict(
-                model=deepcopy(m), kw=k, mode=mode, cells=deepcopy(prior["cells"])
-            )
+            candidate = {
+                "model": deepcopy(m),
+                "kw": k,
+                "mode": mode,
+                "cells": deepcopy(prior["cells"]),
+            }
             check.verify(m, candidate)
         except (ValueError, IndexError, KeyError, TypeError, ArithmeticError):
             prior = None
@@ -205,7 +209,7 @@ def certify(
                 except (ValueError, TypeError, IndexError, KeyError):
                     pass
             cells[label].append(witness(m, label, t, k, mode, method, start))
-    proof = dict(model=deepcopy(m), kw=k, mode=mode, cells=cells)
+    proof = {"model": deepcopy(m), "kw": k, "mode": mode, "cells": cells}
     check.verify(m, proof)
     if stats is not None:
         stats.update(reused=count, rebuilt=sum(map(len, cells.values())) - count)
@@ -233,6 +237,6 @@ def release(current, proof, *, fresh):
         if fresh is True:
             check.verify(current, proof)
             return {"status": "verified", "kw": proof["kw"], "mode": proof["mode"]}
-    except Exception:
-        pass
+    except (ValueError, TypeError, LookupError, ArithmeticError, RecursionError):
+        return {"status": "withhold", "kw": None}
     return {"status": "withhold", "kw": None}

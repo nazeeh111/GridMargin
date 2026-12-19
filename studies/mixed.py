@@ -1,12 +1,14 @@
 """Mixed relative perturbations and independent power-error directions."""
 
+import json
 from copy import deepcopy
 from itertools import product
-import json
-from .dss import DSS, run
+
 from gridmargin import capacity, verify
 from gridmargin.check import read
-from gridmargin.engine import solve, injections
+from gridmargin.engine import injections, solve
+
+from .dss import DSS, run
 
 
 def mixed(dss, m, mode):
@@ -40,7 +42,14 @@ def mixed(dss, m, mode):
                     for a, b, (lo, hi, peak, *_) in zip(v, i, bounds[s][t])
                 )
             )
-    return dict(mode=mode, kw=k, runs=n, outside=bad, max_delta_V=dv, max_delta_A=di)
+    return {
+        "mode": mode,
+        "kw": k,
+        "runs": n,
+        "outside": bad,
+        "max_delta_V": dv,
+        "max_delta_A": di,
+    }
 
 
 if __name__ == "__main__":

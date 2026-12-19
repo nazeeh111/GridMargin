@@ -1,11 +1,12 @@
 """Challenge the proof with DSS-Extensions' OpenDSS engine via the classic C API."""
 
 import ctypes as c
+import json
 import os
 from itertools import product
 from pathlib import Path
-import json
-from gridmargin import capacity, verify, point
+
+from gridmargin import capacity, point, verify
 from gridmargin.check import read
 from gridmargin.scenarios import solo
 
@@ -64,7 +65,7 @@ def circuit(m, s, t, k, mode, x, u, z):
     ]
     for i, line in enumerate(m["lines"]):
 
-        def matrix(a):
+        def matrix(a, line=line):
             factor = (1 + z * line["tolerance"] * 0.001) * 0.001
             return (
                 "["
@@ -137,9 +138,14 @@ def challenge(dss, m, proof):
                         for a, b, (lo, hi, peak, *_) in zip(v, i, bounds[s][t])
                     ):
                         bad += 1
-    return dict(
-        kw=k, mode=mode, runs=total, outside=bad, max_delta_V=dv, max_delta_A=di
-    )
+    return {
+        "kw": k,
+        "mode": mode,
+        "runs": total,
+        "outside": bad,
+        "max_delta_V": dv,
+        "max_delta_A": di,
+    }
 
 
 if __name__ == "__main__":
@@ -149,15 +155,15 @@ if __name__ == "__main__":
     Path("native/harbor.dss").write_text(
         circuit(*case) + "set tolerance=0.000000001\nsolve\n"
     )
-    out = dict(
-        version=dss.lib.DSS_Get_Version().decode(),
-        joint=run(dss, *case),
-        alone=[
+    out = {
+        "version": dss.lib.DSS_Get_Version().decode(),
+        "joint": run(dss, *case),
+        "alone": [
             run(dss, solo(m, i), "cloud", 0, 42, "independent", [x], 0, 0)
             for i, x in enumerate(case[5])
         ],
-        challenges=[],
-    )
+        "challenges": [],
+    }
     for mode, method in product(
         ("independent", "coordinated"), ("nonlinear", "convex")
     ):

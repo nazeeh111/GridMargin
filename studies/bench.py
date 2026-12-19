@@ -1,14 +1,15 @@
 """Fixed-service renewal experiment. Redirect stdout for the full timing trace."""
 
-from copy import deepcopy
 import json
 import platform
+from copy import deepcopy
 from random import Random
 from statistics import median
 from time import perf_counter_ns, process_time_ns
-from gridmargin import capacity, certify, release, verify, point
-from gridmargin.scenarios import compare, solo
+
+from gridmargin import capacity, certify, point, release, verify
 from gridmargin.check import loads, read
+from gridmargin.scenarios import compare, solo
 
 
 def timed(job):
@@ -44,7 +45,7 @@ def renewal(m, n=15):
             for method in methods:
                 stats = {}
 
-                def replay():
+                def replay(data=data, method=method, stats=stats):
                     snapshot = loads(data)
                     proof = certify(
                         snapshot,
@@ -70,9 +71,21 @@ def renewal(m, n=15):
                             **stats,
                         )
                     )
-                except Exception as e:
+                except (
+                    OSError,
+                    ValueError,
+                    TypeError,
+                    LookupError,
+                    ArithmeticError,
+                    RecursionError,
+                ) as e:
                     rows.append(
-                        dict(event=event, trial=trial, method=method, failure=str(e))
+                        {
+                            "event": event,
+                            "trial": trial,
+                            "method": method,
+                            "failure": str(e),
+                        }
                     )
     summary = []
     for event in sorted({r["event"] for r in rows}):
@@ -84,29 +97,29 @@ def renewal(m, n=15):
             ]
             if ok:
                 summary.append(
-                    dict(
-                        event=event,
-                        method=method,
-                        median_ms=median(r["ms"] for r in ok),
-                        median_cpu_ms=median(r["cpu_ms"] for r in ok),
-                        max_ms=max(r["ms"] for r in ok),
-                        reused=ok[0]["reused"],
-                        failures=n - len(ok),
-                    )
+                    {
+                        "event": event,
+                        "method": method,
+                        "median_ms": median(r["ms"] for r in ok),
+                        "median_cpu_ms": median(r["cpu_ms"] for r in ok),
+                        "max_ms": max(r["ms"] for r in ok),
+                        "reused": ok[0]["reused"],
+                        "failures": n - len(ok),
+                    }
                 )
             else:
                 summary.append(
-                    dict(
-                        event=event,
-                        method=method,
-                        median_ms=None,
-                        median_cpu_ms=None,
-                        max_ms=None,
-                        reused=None,
-                        failures=n,
-                    )
+                    {
+                        "event": event,
+                        "method": method,
+                        "median_ms": None,
+                        "median_cpu_ms": None,
+                        "max_ms": None,
+                        "reused": None,
+                        "failures": n,
+                    }
                 )
-    return dict(scale_kw=k, repeats=n, summary=summary, trace=rows)
+    return {"scale_kw": k, "repeats": n, "summary": summary, "trace": rows}
 
 
 def experiment():
@@ -124,7 +137,7 @@ def experiment():
         for mode in ("independent", "coordinated"):
             for method in ("convex", "nonlinear"):
 
-                def search():
+                def search(model=model, method=method, mode=mode):
                     obj = loads(json.dumps(model))
                     proof = capacity(obj, 120, mode, method)
                     return proof["kw"], verify(obj, loads(json.dumps(proof)))
@@ -132,16 +145,16 @@ def experiment():
                 (kw, b), ms, cpu = timed(search)
                 flat = [row for state in b.values() for step in state for row in step]
                 results.append(
-                    dict(
-                        epoch=model["epoch"],
-                        mode=mode,
-                        method=method,
-                        kw=kw,
-                        min_mv=min(row[0] for row in flat),
-                        max_ma=max(row[2] for row in flat),
-                        ms=ms,
-                        cpu_ms=cpu,
-                    )
+                    {
+                        "epoch": model["epoch"],
+                        "mode": mode,
+                        "method": method,
+                        "kw": kw,
+                        "min_mv": min(row[0] for row in flat),
+                        "max_ma": max(row[2] for row in flat),
+                        "ms": ms,
+                        "cpu_ms": cpu,
+                    }
                 )
     evidence = []
     for mode, x in [("independent", [0, 1, 1, 1]), ("coordinated", [1])]:
@@ -150,16 +163,16 @@ def experiment():
             if not r["network_ok"]:
                 evidence.append(dict(mode=mode, kw=k, x=x, **r))
                 break
-    return dict(
-        python=platform.python_version(),
-        machine=platform.machine(),
-        system=platform.system(),
-        capacity=results,
-        corner_failures=evidence,
-        solo_kw=[capacity(solo(m, i), 120)["kw"] for i in range(len(m["devices"]))],
-        upgrades=list(compare(m)),
-        renewal=renewal(m),
-    )
+    return {
+        "python": platform.python_version(),
+        "machine": platform.machine(),
+        "system": platform.system(),
+        "capacity": results,
+        "corner_failures": evidence,
+        "solo_kw": [capacity(solo(m, i), 120)["kw"] for i in range(len(m["devices"]))],
+        "upgrades": list(compare(m)),
+        "renewal": renewal(m),
+    }
 
 
 if __name__ == "__main__":

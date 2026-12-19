@@ -1,16 +1,17 @@
 import json
-import unittest
 import subprocess
 import sys
+import unittest
 from copy import deepcopy
 from pathlib import Path
 from unittest.mock import patch
-from gridmargin import capacity, certify, verify, release, point
-from gridmargin.check import read, loads
-from gridmargin.scenarios import joint, compare
+
+from gridmargin import capacity, certify, point, release, verify
+from gridmargin.check import loads, read
+from gridmargin.scenarios import compare, joint
 from gridmargin.twin import render
-from studies.violation import violation
 from studies import bench
+from studies.violation import violation
 
 
 class Contract(unittest.TestCase):

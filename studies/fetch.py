@@ -4,8 +4,10 @@ import hashlib
 import subprocess
 import sys
 from pathlib import Path
-from .holdout import SOURCES
+
 from gridmargin.check import read
+
+from .holdout import SOURCES
 
 
 def main(folder):

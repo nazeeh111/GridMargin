@@ -1,0 +1,303 @@
+\documentclass[11pt,letterpaper]{article}
+\usepackage[margin=1in]{geometry}
+\usepackage{amsmath,amssymb,booktabs}
+\usepackage[hidelinks]{hyperref}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{5pt}
+\setlength{\abovedisplayskip}{6pt}
+\setlength{\belowdisplayskip}{6pt}
+\newcommand{\abs}[1]{\lvert #1\rvert}
+\newcommand{\R}{\mathbb R}
+\raggedbottom
+\begin{document}
+\begin{center}
+{\LARGE\bfseries Verifiable operating regions for unbalanced\\[4pt]
+radial feeders under partial observation\par}
+\end{center}
+
+\begin{abstract}
+How much flexibility can a planner promise when devices choose their outputs independently?
+We give a sufficient certificate for continuous families of constant-power AC load flows,
+including uncertain series impedances, correlated loads and a storage energy trajectory.
+A separate integer checker replays a contraction argument without trusting the numerical solver.
+On a two-line example, all four individual device profiles pass at a scale of 42~kW, yet a
+joint choice forces a voltage below 946~V against a 950~V floor. We certify a 28~kW
+independent scale and a 60~kW scale on a more restrictive coordinated path. After a localized
+change, reusing three of four witnesses reduced median processor time relative to full
+recomputation in one experiment. Full replay was cheaper for a smaller change. External
+feeder snapshots expose limits of model transfer. All bounds concern specified models.
+\end{abstract}
+
+\section{Service and information}
+
+A device's individual capacity depends on what else can happen. A planner who combines
+separate approvals implicitly changes the quantifiers. Consider an observed label $s$ from
+a finite set, known at the beginning of a horizon. Each device $i$ has a signed profile
+$\alpha_{it}\in[-1,1]$ and a location on a single phase. At a common scale $k$ in kW its
+additional real demand is $p_{it}=k\alpha_{it}x_i$ in kW. Generation is negative.
+Two distinct contracts use
+\[
+ X_s^{\rm ind}=[0,1]^d,\qquad
+ X_s^{\rm co}=\{w_s a:0\le a\le1\},\quad w_s\in(0,1]^d.
+\]
+Each command is held through the horizon. The second contract fixes a policy before
+operation. Its common signal can be chosen after observing $s$. It gives less freedom
+than the first at the same scale. It does not solve an unrestricted recourse problem.
+
+Let $h$ index a nonslack bus and phase. Complex base demand in VA is
+$B_{sht}+uD_{sht}+e_{ht}$, with a shared $u\in[-1,1]$ and $\abs{e_{ht}}\le\epsilon$.
+Add $1000p_{it}$ for each device at $h$ to obtain $S_{ht}$. Each line's full complex
+series matrix is $Z_\ell+\Delta_\ell$ with
+$\abs{\Delta_{\ell,ab}}\le\tau_\ell\abs{Z_{\ell,ab}}$. The load factor, perturbations
+and errors are hidden at dispatch. We require, for every $s$, every $x\in X_s$, and
+every allowed hidden realization, an AC solution at every time satisfying all limits.
+The shared factor preserves correlation in the input. Bounding separate phases can
+discard some of this information conservatively.
+
+Fixed-point tests for multiphase networks have substantially broader physical scope
+than this case study \cite{bern}. Convex restrictions also provide sufficient
+feasibility tests \cite{lee,robust}. Our focus is a small replayable proof for a tree
+and the cost of updating its numerical witnesses. We make no optimality claim.
+
+\textbf{Data for reproduction.} For the two-bus example below, order coordinates
+by bus then phase A, B, C. In kW and kvar, the real and imaginary parts of $B/1000$
+are $(4.2,7.2,3.3,\beta,9.4,4.8)$ and $(1.2,1.9,0.9,2.7,2.6,0.9)$.
+For periods one and two, $\beta$ equals $(8.3,12.5)$ under clear and
+$(10.5,14.8)$ under cloud. The corresponding vectors for $D/1000$ are
+$(0.4,0.6,-0.25,1.1,-0.9,0.46)$ and $(0.1,0.14,0.15,0.3,0.2,0.09)$ throughout.
+\newpage
+
+\section{An independently replayable certificate}
+
+Use RMS phasors, grounded-wye constant powers, a fixed ideal slack $E$, and three
+conductors per series line. Suppress $s,t$. Let $T_{\ell b}$ collect the downstream
+indices on phase $b$, and $P_h$ the path to $h$ on phase $a$. Define
+\begin{align}
+ J_h(v)&=\overline{S_h/v_h},\qquad I_{\ell b}(v)=\sum_{g\in T_{\ell b}}J_g(v),\\
+ F_h(v)&=E_a-\sum_{\ell\in P_h}\sum_b (Z_{\ell,ab}+\Delta_{\ell,ab})I_{\ell b}(v).
+\end{align}
+At each index supply a complex voltage center $c_h$, radius $r_h\ge0$, and nodal
+current center $j_h$. Set $m_h=\abs{c_h}-r_h>0$. Form a polygon $Q_h$ by summing
+the base segment with the device real-power interval at $h$, before additive errors.
+The interval extrema sum negative and positive terms separately for independent
+commands. Under coordination, sum the weighted coefficients first and take the
+extrema of the resulting segment. Use the four endpoint sums, retaining duplicates.
+
+\textbf{Proposition.} Define
+\begin{align}
+ d_h&=\frac{\max_{q\in Q_h}\abs{q-c_h\overline{j_h}}+
+ \epsilon+\abs{j_h}r_h}{m_h},&
+ L_h&=\frac{\max_{q\in Q_h}\abs q+\epsilon}{m_h^2}.
+\end{align}
+Write $A_{\ell b},D_{\ell b},H_{\ell b}$ for sums of $j_g,d_g,L_g$ over $T_{\ell b}$.
+Use $\sum_{\ell,b}$ below over the path and all phases. Sufficient conditions are
+\begin{align}
+ \underline V&\le m_h,\qquad \abs{c_h}+r_h\le\overline V,\qquad
+ \abs{A_{\ell b}}+D_{\ell b}\le\overline I_{\ell b},\\
+ \left|E_a-c_h-\sum_{\ell,b} Z_{\ell,ab} A_{\ell b}\right|
+ &+\sum_{\ell,b}\abs{Z_{\ell,ab}}
+ [(1+\tau_\ell)D_{\ell b}+\tau_\ell\abs{A_{\ell b}}]\le r_h,\\
+ \max_h&\sum_{\ell,b}\abs{Z_{\ell,ab}}(1+\tau_\ell)H_{\ell b}<1 .
+\end{align}
+For each realization there is exactly one solution in the product of these discs.
+It respects all indicated voltage and current limits.
+
+\textit{Proof.} For $v$ in the product,
+$\abs{J_h(v)-j_h}=\abs{S_h-v_h\overline{j_h}}/\abs{v_h}\le d_h$.
+Both maxima are bounded by vertex maxima by convexity. Summing bounds downstream
+and expanding the perturbed voltage drop gives (4) and the self-map test (5).
+For fixed powers, the reciprocal identity gives
+$\abs{J_h(v)-J_h(v')}\le L_h\abs{v_h-v'_h}$.
+Thus (6) is a strict contraction in the maximum norm on a complete nonempty set.
+The fixed-point theorem gives the result. Other roots outside these discs are
+generally unresolved. \hfill$\square$
+
+\textbf{Rounding.} The checker uses integer mV, mA, milliohms and microwatt
+residuals. Lower norms use the integer square root of the squared norm. Upper norms
+add one unit except at zero. Nonnegative quotients round upward, including slopes
+in parts per billion. Nominal path sums use exact signed microvolts. Thus floating
+point can spoil a candidate without weakening acceptance.
+\newpage
+
+\section{Intertemporal limits and a strict counterexample}
+
+With period length $\delta$ in hours, storage energy in kWh obeys
+\[
+ b_{t+1}=b_t+\delta\{\eta_c\max(p_t,0)+\min(p_t,0)/\eta_d\}.
+\]
+We check every prefix against $[0,B]$ and the final energy against a required
+minimum. At unity power factor the inverter constraint is $\abs{p_t}\le K$ for
+rating $K$ in kVA. The nonnegative command preserves the profile's sign, hence
+each prefix is affine in that command. Checking zero and full command suffices,
+including the coordinated participation weight. This proof assumes exact tracking,
+no self-discharge and a known initial energy. It gives no right to reset the command
+midway or repeat the schedule indefinitely.
+
+\subsection*{A two-line experiment}
+
+Two identical spans in series feed buses 1 and 2. The slack in volts is
+$(1000,-500-866.025\mathrm{i},-500+866.025\mathrm{i})$.
+Use voltage limits $[950,1050]$ V, current limits $(82,110,105)$ and $(90,110,105)$ A,
+$\epsilon=15$ VA and $\tau_\ell=0.035$. Nominal impedance in milliohms is
+\[
+ Z=\begin{pmatrix}310&23&18\\23&315&21\\18&21&311\end{pmatrix}
+ +\mathrm{i}\begin{pmatrix}166&43&39\\43&171&42\\39&42&168\end{pmatrix}.
+\]
+All devices are at bus 2 with 88 kVA ratings. The battery has $(b_0,B,b_{\min,T})=
+(26,100,22)$ kWh and $\eta_c=\eta_d=0.95$. There are two one-hour periods.
+The clear-state weights are one. The other label is cloud.
+\begin{center}
+\begin{tabular}{lcrrrr}
+\toprule
+Device & Phase & $\alpha_1$ & $\alpha_2$ & $w_{\rm cloud}$ & Solo scale (kW)\\
+\midrule
+Solar & A & $-1.00$ & $-0.10$ & 0.80 &79\\
+Storage & A & 0.80 & $-0.68$ & 0.85 &67\\
+EV & A & 1.00 & 0.80 & 0.95 &54\\
+Flexible demand & B & 0.55 & $-0.35$ & 1.00 &96\\
+\bottomrule
+\end{tabular}
+\end{center}
+Solo values are independently certified lower bounds. At $k=42$, choose
+$x=(0.2,1,1,1)$, cloud, period one and zero hidden perturbations.
+Combined demand in kVA, ordered by bus and phase, is
+\[
+ (4.2+1.2\mathrm{i},7.2+1.9\mathrm{i},3.3+0.9\mathrm{i},
+ 77.7+2.7\mathrm{i},32.5+2.6\mathrm{i},4.8+0.9\mathrm{i}).
+\]
+A separate certificate for this fixed load with relaxed limits of 900--1100 V
+and 200 A encloses bus 2 phase A at or below 945.241 V.
+Any two solutions with all magnitudes at least 900 V obey the same reciprocal
+difference bound. Summing the largest absolute row sum per span and multiplying
+by total absolute power over $900^2$, with complex moduli bounded by Cartesian
+one-norms, gives $172077000/810000000<1$. Such solutions coincide.
+Consequently no solution satisfies the original voltage limits at this choice.
+An independent DSS solve gave 945.221 V and 86.633 A on the first A conductor.
+\newpage
+
+\section{Matched tests and transfer limits}
+
+For each service we search integer scales from 0 through 120 by bisection, retaining
+only checked successes. The nonlinear method computes a nominal backward/forward
+sweep at half command and iterates conservative error radii. The convex restriction
+sets $c=E$, $j=0$ and a common fixed radius of 49.998 V. With these centers, the
+unrounded bounds on currents, path errors and slopes are positive sums of maxima of
+norms of affine functions of scale. This is a simple convex inner restriction, with
+additional conservative integer rounding on replay. The full optimization algorithms in \cite{lee,robust} have broader scope. Both methods use the same
+acceptance conditions and hidden sets. A failed construction need not imply
+infeasibility or monotone failure.
+
+\begin{center}
+\begin{tabular}{lrrrr}
+\toprule
+&\multicolumn{2}{c}{Independent (kW)}&\multicolumn{2}{c}{Coordinated (kW)}\\
+Model & Fixed & Recentered & Fixed & Recentered\\
+\midrule
+Two-line study&25&28&53&60\\
+Shifted demand and uncertainty&22&25&47&54\\
+IEEE-derived spans&27&34&52&74\\
+SMART-DS-derived spans&34&35&74&77\\
+\bottomrule
+\end{tabular}
+\end{center}
+The shift raises real base demand 20\% and doubles $\tau$. In the original study,
+cloud at $u=1$ and common positive impedance extremes gave numerical low-voltage
+failures at 32~kW for $(0,1,1,1)$ and 67~kW for full coordinated command.
+The gaps from 28 and 60 are 4 and 7 kW to those observed failures. They estimate
+conservatism without establishing the exact frontier.
+
+\textbf{External cases.} We reserved IEEE 13-node and SMART-DS P1U feeder
+P1UDT942 snapshots \cite{ieee,smart} for testing. We imported two consecutive
+three-phase series matrices from each, rounded to milliohms, into the study model.
+The bottom two rows describe those transplants only. We also solved the native
+circuits separately with static loads, omitting yearly shapes, at two load multipliers.
+The table reports DSS node voltage extrema and maximum line current divided by
+the model's normal rating.
+\begin{center}
+\begin{tabular}{lrrrr}
+\toprule
+Snapshot & Nodes & Load & Voltage (p.u.) & Current ratio\\
+\midrule
+IEEE 13 &41&1.0&0.961--1.056&1.48\\
+IEEE 13 &41&1.2&0.946--1.068&1.81\\
+SMART-DS &195&1.0&1.008--1.166&3.07\\
+SMART-DS &195&1.2&1.003--1.163&3.03\\
+\bottomrule
+\end{tabular}
+\end{center}
+All four solves converged. Voltage bases, service connections and default ratings
+need individual review. These diagnostic excursions preclude a straightforward
+transfer claim. We issue no full-feeder guarantee.
+
+\textbf{Falsification.} DSS C-API 0.14.5, an independent OpenDSS port \cite{dss},
+used balanced slack and a stiff finite source. For each of three two-line models
+we tested 576 command-corner and common-extreme cases across methods and services.
+Another 64 original-model runs mixed symmetric entry changes with 15 VA errors
+and fractional commands. None exceeded its replayed bounds. The largest solver
+differences were below 0.00036 V and 0.000018 A. Asymmetric perturbations remain
+untested by this port. Sampling supplies no proof.
+\newpage
+
+\section{Renewal at fixed capacity}
+
+An update invalidates the prior snapshot. We compare cold recomputation, warm
+voltage starts, full replay of old witnesses with cold fallback (basic), and selective
+reconstruction of cells affected by changed inputs. A cell covers one state and
+period. All strategies replay every inequality, including energy, against the new
+model. Topology changes invalidate all selective cells. Missing freshness, failed
+replay or a missed deadline withhold the claim. Freshness is an external input.
+
+We measured 15 trials per event at 24~kW independent scale, shuffling method order
+within trials with seed 187. One process ran Python 3.12.13 on arm64 Darwin.
+Measurements include JSON input, optional prior parsing, construction, checking,
+serialization and rereading with a second check. They exclude process launch,
+telemetry transport and storage I/O. Entries are median wall / processor ms.
+\begin{center}
+\small
+\begin{tabular}{lrrrr}
+\toprule
+Event & Cold & Warm & Basic & Selective\\
+\midrule
+Same snapshot &159.73 / 3.65&6.68 / 3.16&17.76 / 2.47&14.44 / 2.61\\
+$+100$ W &4.48 / 2.85&4.72 / 2.70&7.85 / 2.34&4.72 / 2.63\\
+$+1400$ W &4.43 / 3.05&16.06 / 3.20&10.43 / 4.02&3.68 / 2.53\\
+Reparent line 2 &33.32 / 3.60&25.16 / 3.94&17.67 / 4.02&11.86 / 3.60\\
+\bottomrule
+\end{tabular}
+\end{center}
+All 240 renewals passed. In cloud period two at bus 2 phase A, basic reuse passed
+after the small change and failed its first replay after the larger change.
+Selective reconstruction reused three cells for both. For the larger change it
+beat cold in 10 of 15 paired wall times and 13 of 15 processor times. Wall times
+reached 594.39 ms. Scheduling variability and the small instance prevent a reliable
+latency or deadline claim. For context, one original independent scale search took
+8.85 / 7.66 ms fixed and 738.45 / 16.67 ms recentered.
+
+\textbf{Planning value.} Raising all current limits by 50\% alone leaves the
+independent certificate at 28. Scaling impedances by 0.6 with milliohm rounding
+gives 34, and combining both gives 51. If each extra unit of this same independent
+profile earns USD 40 per year, the combined design offers USD $(51-28)\times40=920$ per
+year before costs. This assumes full subscription and zero incremental losses
+charged to the planner. No market price, construction cost or realized saving
+was measured.
+
+\textbf{Scope.} These tests support conditional planning statements for static
+series trees. Transformers, protection, switching actions and dynamics require
+separate treatment. Neither the tests nor the certificates authorize operation.
+
+{\small
+\begin{thebibliography}{9}
+\setlength{\itemsep}{1pt}
+\bibitem{bern} A. Bernstein, C. Wang, E. Dall'Anese, J.-Y. Le Boudec and C. Zhao.
+Load-flow in multiphase distribution networks. Existence, uniqueness, non-singularity and linear models. \href{https://arxiv.org/abs/1702.03310}{arXiv:1702.03310}.
+\bibitem{lee} D. Lee, H. D. Nguyen, K. Dvijotham and K. Turitsyn.
+Convex restriction of power flow feasibility sets. \href{https://arxiv.org/abs/1803.00818}{arXiv:1803.00818}.
+\bibitem{robust} D. Lee, K. Turitsyn, D. K. Molzahn and L. A. Roald.
+Robust AC optimal power flow with robust convex restriction.
+\href{https://arxiv.org/abs/2005.04835}{arXiv:2005.04835}.
+\bibitem{ieee} K. P. Schneider et al. \href{https://www.osti.gov/servlets/purl/1432185}{Analytic considerations and design basis for the IEEE distribution test feeders}. IEEE Transactions on Power Systems.
+\bibitem{smart} B. Palmintier et al. SMART-DS synthetic electrical network data.
+\href{https://data.openei.org/submissions/2981}{OEDI 2981} (2020).
+\bibitem{dss} DSS-Extensions. \href{https://github.com/dss-extensions/dss_capi/releases/tag/0.14.5}{AltDSS/DSS C-API 0.14.5}, release 87d85c2.
+\end{thebibliography}}
+\end{document}
