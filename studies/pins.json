@@ -1,0 +1,14 @@
+{
+  "ieee": {
+    "IEEE13Nodeckt.dss": "a8403f9b3bee958ed8a12cb826922c804b4c146caf27f5dfbe2ee1ec2dc95723",
+    "IEEELineCodes.DSS": "4bc8e3a0b24ad7b1cb4321f1c3b6c8458b646dd3a83b3cd11cccc02444624cb2"
+  },
+  "smart": {
+    "Master.dss": "b073a8cb92f2c9635ae4b4c096c8977b903b7fe0739f63f19eb19a875a73b2a3",
+    "Lines.dss": "f2799179770b10e308eb7d3c7e09fecf00c14fe57dcbc7c6e3c42409dba22153",
+    "LineCodes.dss": "6ed159162d806521cc8440874b7bd81999d0d19bbb808bc0f0f653136acd52c1",
+    "Loads.dss": "4480db275cb5b84c6ccd099f8695eafbe7269640f7d8a3aec77629dadfd5d903",
+    "PVSystems.dss": "cbd8357ae3cfc602b770051ef4dbfb7d3a55ae1da3d7d198840e7b8039292cfc",
+    "Transformers.dss": "133b622fd127c1ca28bdf2f5d042e75f78b9746ca5cb26603b6a39b7be87a3c9"
+  }
+}

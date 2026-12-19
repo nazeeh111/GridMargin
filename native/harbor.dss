@@ -1,0 +1,12 @@
+clear
+new circuit.test bus1=src basekv=1.7320508075688772 pu=1 phases=3 r1=1e-6 x1=1e-6 r0=1e-6 x0=1e-6
+new line.l0 bus1=src bus2=b0 phases=3 length=1 rmatrix=[0.31 | 0.023 0.315 | 0.018000000000000002 0.021 0.311] xmatrix=[0.166 | 0.043000000000000003 0.171 | 0.039 0.042 0.168] cmatrix=[0 | 0 0 | 0 0 0]
+new line.l1 bus1=b0 bus2=b1 phases=3 length=1 rmatrix=[0.31 | 0.023 0.315 | 0.018000000000000002 0.021 0.311] xmatrix=[0.166 | 0.043000000000000003 0.171 | 0.039 0.042 0.168] cmatrix=[0 | 0 0 | 0 0 0]
+new load.d0 bus1=b0.1 phases=1 conn=wye kv=1 model=1 kw=4.2 kvar=1.2 vminpu=.5 vmaxpu=1.5
+new load.d1 bus1=b0.2 phases=1 conn=wye kv=1 model=1 kw=7.2 kvar=1.9000000000000001 vminpu=.5 vmaxpu=1.5
+new load.d2 bus1=b0.3 phases=1 conn=wye kv=1 model=1 kw=3.3 kvar=0.9 vminpu=.5 vmaxpu=1.5
+new load.d3 bus1=b1.1 phases=1 conn=wye kv=1 model=1 kw=77.7 kvar=2.7 vminpu=.5 vmaxpu=1.5
+new load.d4 bus1=b1.2 phases=1 conn=wye kv=1 model=1 kw=32.5 kvar=2.6 vminpu=.5 vmaxpu=1.5
+new load.d5 bus1=b1.3 phases=1 conn=wye kv=1 model=1 kw=4.8 kvar=0.9 vminpu=.5 vmaxpu=1.5
+set tolerance=0.000000001
+solve

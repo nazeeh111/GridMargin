@@ -1,0 +1,7 @@
+# Native examples
+
+* Run `harbor.dss` in OpenDSS to solve the simultaneous violation. The two line objects have per-phase study limits in the JSON model. Compare the returned currents to those limits externally. The source approximates the ideal slack with a balanced stiff Thevenin equivalent. The challenge used DSS C-API 0.14.5.
+* Run `harbor` in MATLAB from this directory for a separate complex backward/forward sweep. Rows are phases and columns are buses or their incoming lines.
+* The optional Simscape language component in `+harborline` describes one physical line. In a licensed MATLAB/Simscape installation, run `ssc_build harborline` here and place two Span blocks in series. Connect sending terminals a,b,c to a grounded wye source with 1 kV RMS phase voltage at 60 Hz and phase angles 0, −120, 120 degrees. Connect x,y,z to the next bus. Add Electrical Reference and Solver Configuration. For a Simscape Electrical study use separate single-phase constant-power loads per bus, with the two complex load columns in `harbor.m` in VA. Compare steady fundamental RMS quantities. Select initialization and load regularization appropriate to the transient model.
+
+MATLAB startup failed on the test host before license detection. The MATLAB and Simscape sources are untested. The supplied component covers the series line only. No assembled Simscape Electrical model or equivalence to a dynamic circuit is claimed.

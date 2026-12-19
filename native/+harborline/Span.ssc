@@ -1,0 +1,28 @@
+component Span
+% Coupled three-phase series span for the Harbor example at 60 Hz
+nodes
+    a = foundation.electrical.electrical;
+    b = foundation.electrical.electrical;
+    c = foundation.electrical.electrical;
+    x = foundation.electrical.electrical;
+    y = foundation.electrical.electrical;
+    z = foundation.electrical.electrical;
+end
+variables
+    ia = {0,'A'};
+    ib = {0,'A'};
+    ic = {0,'A'};
+end
+parameters
+    R = {[310 23 18;23 315 21;18 21 311]*1e-3,'Ohm'};
+    L = {[166 43 39;43 171 42;39 42 168]*1e-3/(120*pi),'H'};
+end
+branches
+    ia : a.i -> x.i;
+    ib : b.i -> y.i;
+    ic : c.i -> z.i;
+end
+equations
+    [a.v-x.v;b.v-y.v;c.v-z.v] == R*[ia;ib;ic] + L*[ia.der;ib.der;ic.der];
+end
+end

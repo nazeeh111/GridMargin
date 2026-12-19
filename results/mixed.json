@@ -1,0 +1,18 @@
+[
+  {
+    "mode": "independent",
+    "kw": 28,
+    "runs": 32,
+    "outside": 0,
+    "max_delta_V": 0.0003414016925944452,
+    "max_delta_A": 1.065468750027776e-05
+  },
+  {
+    "mode": "coordinated",
+    "kw": 60,
+    "runs": 32,
+    "outside": 0,
+    "max_delta_V": 0.00034958800722506567,
+    "max_delta_A": 1.5957394175813988e-05
+  }
+]

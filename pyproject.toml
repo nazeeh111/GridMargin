@@ -1,0 +1,21 @@
+[build-system]
+requires = ["setuptools>=68"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "gridmargin"
+version = "0.1.0"
+description = "Replayable three-phase AC feeder envelope certificates"
+requires-python = ">=3.10"
+license = {file = "LICENSE"}
+readme = "README.md"
+
+[project.scripts]
+gridmargin = "gridmargin.cli:main"
+gridmargin-check = "gridmargin.check:main"
+
+[tool.setuptools]
+packages = ["gridmargin"]
+
+[tool.setuptools.package-data]
+gridmargin = ["*.html"]

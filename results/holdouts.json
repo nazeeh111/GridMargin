@@ -1,0 +1,342 @@
+{
+  "ieee": {
+    "digests": {
+      "IEEE13Nodeckt.dss": "a8403f9b3bee958ed8a12cb826922c804b4c146caf27f5dfbe2ee1ec2dc95723",
+      "IEEELineCodes.DSS": "4bc8e3a0b24ad7b1cb4321f1c3b6c8458b646dd3a83b3cd11cccc02444624cb2"
+    },
+    "native": [
+      {
+        "load": 1,
+        "nodes": 41,
+        "min_pu": 0.9608431059581275,
+        "max_pu": 1.0560497133526687,
+        "peak_line_ratio": 1.4793515837983133
+      },
+      {
+        "load": 1.2,
+        "nodes": 41,
+        "min_pu": 0.9463396566639228,
+        "max_pu": 1.0684584976791185,
+        "peak_line_ratio": 1.811408306466509
+      }
+    ],
+    "span": [
+      {
+        "parent": -1,
+        "z_mohm": [
+          [
+            [
+              131,
+              386
+            ],
+            [
+              59,
+              190
+            ],
+            [
+              60,
+              160
+            ]
+          ],
+          [
+            [
+              59,
+              190
+            ],
+            [
+              128,
+              397
+            ],
+            [
+              58,
+              146
+            ]
+          ],
+          [
+            [
+              60,
+              160
+            ],
+            [
+              58,
+              146
+            ],
+            [
+              129,
+              392
+            ]
+          ]
+        ],
+        "amps": [
+          82,
+          110,
+          105
+        ],
+        "tolerance": 35
+      },
+      {
+        "parent": 0,
+        "z_mohm": [
+          [
+            [
+              44,
+              129
+            ],
+            [
+              20,
+              63
+            ],
+            [
+              20,
+              54
+            ]
+          ],
+          [
+            [
+              20,
+              63
+            ],
+            [
+              43,
+              132
+            ],
+            [
+              19,
+              49
+            ]
+          ],
+          [
+            [
+              20,
+              54
+            ],
+            [
+              19,
+              49
+            ],
+            [
+              43,
+              131
+            ]
+          ]
+        ],
+        "amps": [
+          90,
+          110,
+          105
+        ],
+        "tolerance": 35
+      }
+    ],
+    "challenges": [
+      {
+        "method": "nonlinear",
+        "kw": 34,
+        "mode": "independent",
+        "runs": 256,
+        "outside": 0,
+        "max_delta_V": 0.0003433929799712132,
+        "max_delta_A": 1.1518403297827717e-05
+      },
+      {
+        "method": "convex",
+        "kw": 27,
+        "mode": "independent",
+        "runs": 256,
+        "outside": 0,
+        "max_delta_V": 0.0003408605748518312,
+        "max_delta_A": 1.039434108918158e-05
+      },
+      {
+        "method": "nonlinear",
+        "kw": 74,
+        "mode": "coordinated",
+        "runs": 32,
+        "outside": 0,
+        "max_delta_V": 0.0003556598444447445,
+        "max_delta_A": 1.6768865400251798e-05
+      },
+      {
+        "method": "convex",
+        "kw": 52,
+        "mode": "coordinated",
+        "runs": 32,
+        "outside": 0,
+        "max_delta_V": 0.000348474036513835,
+        "max_delta_A": 1.3852383283108338e-05
+      }
+    ]
+  },
+  "smart": {
+    "digests": {
+      "Master.dss": "b073a8cb92f2c9635ae4b4c096c8977b903b7fe0739f63f19eb19a875a73b2a3",
+      "Lines.dss": "f2799179770b10e308eb7d3c7e09fecf00c14fe57dcbc7c6e3c42409dba22153",
+      "LineCodes.dss": "6ed159162d806521cc8440874b7bd81999d0d19bbb808bc0f0f653136acd52c1",
+      "Loads.dss": "4480db275cb5b84c6ccd099f8695eafbe7269640f7d8a3aec77629dadfd5d903",
+      "PVSystems.dss": "cbd8357ae3cfc602b770051ef4dbfb7d3a55ae1da3d7d198840e7b8039292cfc",
+      "Transformers.dss": "133b622fd127c1ca28bdf2f5d042e75f78b9746ca5cb26603b6a39b7be87a3c9"
+    },
+    "native": [
+      {
+        "load": 1,
+        "nodes": 195,
+        "min_pu": 1.007578996714915,
+        "max_pu": 1.1664840237298315,
+        "peak_line_ratio": 3.065050801472059
+      },
+      {
+        "load": 1.2,
+        "nodes": 195,
+        "min_pu": 1.0029465166803617,
+        "max_pu": 1.1633118124127275,
+        "peak_line_ratio": 3.0275420691436516
+      }
+    ],
+    "span": [
+      {
+        "parent": -1,
+        "z_mohm": [
+          [
+            [
+              42,
+              73
+            ],
+            [
+              10,
+              25
+            ],
+            [
+              10,
+              25
+            ]
+          ],
+          [
+            [
+              10,
+              25
+            ],
+            [
+              42,
+              73
+            ],
+            [
+              10,
+              25
+            ]
+          ],
+          [
+            [
+              10,
+              25
+            ],
+            [
+              10,
+              25
+            ],
+            [
+              42,
+              73
+            ]
+          ]
+        ],
+        "amps": [
+          82,
+          110,
+          105
+        ],
+        "tolerance": 35
+      },
+      {
+        "parent": 0,
+        "z_mohm": [
+          [
+            [
+              84,
+              147
+            ],
+            [
+              21,
+              51
+            ],
+            [
+              21,
+              51
+            ]
+          ],
+          [
+            [
+              21,
+              51
+            ],
+            [
+              84,
+              147
+            ],
+            [
+              21,
+              51
+            ]
+          ],
+          [
+            [
+              21,
+              51
+            ],
+            [
+              21,
+              51
+            ],
+            [
+              84,
+              147
+            ]
+          ]
+        ],
+        "amps": [
+          90,
+          110,
+          105
+        ],
+        "tolerance": 35
+      }
+    ],
+    "challenges": [
+      {
+        "method": "nonlinear",
+        "kw": 35,
+        "mode": "independent",
+        "runs": 256,
+        "outside": 0,
+        "max_delta_V": 0.0003416121679720163,
+        "max_delta_A": 1.1452296583058796e-05
+      },
+      {
+        "method": "convex",
+        "kw": 34,
+        "mode": "independent",
+        "runs": 256,
+        "outside": 0,
+        "max_delta_V": 0.00034126975651815883,
+        "max_delta_A": 1.1296222169221437e-05
+      },
+      {
+        "method": "nonlinear",
+        "kw": 77,
+        "mode": "coordinated",
+        "runs": 32,
+        "outside": 0,
+        "max_delta_V": 0.00035557193473323423,
+        "max_delta_A": 1.7206176558204334e-05
+      },
+      {
+        "method": "convex",
+        "kw": 74,
+        "mode": "coordinated",
+        "runs": 32,
+        "outside": 0,
+        "max_delta_V": 0.0003545493981391701,
+        "max_delta_A": 1.6822541958561033e-05
+      }
+    ]
+  }
+}
